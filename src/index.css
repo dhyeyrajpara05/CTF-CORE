@@ -1,0 +1,90 @@
+@import "@fontsource/unbounded/500.css";
+@import "@fontsource/unbounded/700.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-foam text-deep antialiased; }
+  body { @apply font-sans text-[15.5px] leading-relaxed; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline-none ring-2 ring-brass ring-offset-2 ring-offset-foam; }
+  ::selection { @apply bg-brass/40; }
+  input, select, textarea { @apply text-deep; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-brass { @apply bg-brass text-deep hover:bg-[#ecc15a]; }
+  .btn-kelp { @apply bg-kelp text-white hover:bg-kelp-600; }
+  .btn-line { @apply border border-deep/20 bg-white text-deep hover:border-deep/40; }
+  .btn-ghost-light { @apply border border-white/30 text-white hover:bg-white/10; }
+  .btn-danger { @apply border border-coral/40 bg-white text-coral hover:bg-coral-100; }
+  .btn-sm { @apply px-3.5 py-1.5 text-[13px]; }
+  .field { @apply block w-full rounded-xl border border-fin-200 bg-white px-3.5 py-2.5 text-[15px] placeholder:text-fin-300 focus:border-kelp focus:outline-none focus:ring-2 focus:ring-kelp/25; }
+  .label { @apply mb-1.5 block text-[13px] font-semibold text-deep/80; }
+  .panel { @apply rounded-2xl border border-fin-200/70 bg-white; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] font-semibold; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .lnk { @apply text-kelp-600 underline decoration-kelp/30 underline-offset-4 hover:decoration-kelp; }
+  .code { @apply rounded-md bg-aqua-200 px-1.5 py-0.5 font-mono text-[0.92em] text-deep; }
+  .faq summary::-webkit-details-marker { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* wrong-flag meme text */
+.faaah {
+  -webkit-text-stroke: 3px #0E2A3B;
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 #0E2A3B;
+  letter-spacing: -0.02em;
+}
+
+/* Golden-ticket challenge card: gold foil border, slow glow, a light sweep and twinkling stars. */
+.golden-card {
+  border: 3px solid transparent;
+  background:
+    linear-gradient(165deg, #FFFBEE 0%, #FBF0D2 55%, #F4DE98 100%) padding-box,
+    linear-gradient(135deg, #8A6414 0%, #E2B13C 22%, #FFF1B8 45%, #E2B13C 62%, #B88A1F 100%) border-box;
+  animation: golden-glow 2.8s ease-in-out infinite;
+}
+@keyframes golden-glow {
+  0%, 100% { box-shadow: 0 0 0 3px #FBF0D2, 0 8px 20px -8px rgba(184, 138, 31, 0.5); }
+  50% { box-shadow: 0 0 0 3px #FBF0D2, 0 0 30px 3px rgba(226, 177, 60, 0.7); }
+}
+.golden-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.7) 50%, transparent 62%);
+  transform: translateX(-130%);
+  animation: golden-sweep 3.8s ease-in-out infinite;
+}
+@keyframes golden-sweep {
+  0%, 55% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+.golden-twinkle { animation: golden-twinkle 1.9s ease-in-out infinite; }
+@keyframes golden-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.6) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(25deg); }
+}
+.gold-foil {
+  background: linear-gradient(180deg, #FFF1B8 0%, #E2B13C 45%, #B88A1F 60%, #F5D46A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .golden-card, .golden-shine::after, .golden-twinkle { animation: none; }
+}
